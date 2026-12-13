@@ -17,6 +17,8 @@ func main() {
 		log.Fatal(err)
 	}
 	cz_address := common.HexToAddress("0x0000000000000000000000000000000000000000")
+	fmt.Println("CZ的地址 common.Address类型：", cz_address)
+	fmt.Println("CZ的地址 string类型：", cz_address.Hex())
 	// 第三个参数为 区块号 获取指定区块的 地址的余额 为nil表示获取最新区块
 	balance, err := client.BalanceAt(context.Background(), cz_address, nil)
 	if err != nil {
