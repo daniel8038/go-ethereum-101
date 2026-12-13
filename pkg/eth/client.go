@@ -1,8 +1,11 @@
 package eth
 
 import (
+	"context"
+	"crypto/ecdsa"
 	"fmt"
 
+	"github.com/ethereum/go-ethereum/accounts/abi/bind"
 	"github.com/ethereum/go-ethereum/ethclient"
 )
 
@@ -27,4 +30,11 @@ func MustClient() *ethclient.Client {
 		panic(err)
 	}
 	return client
+}
+func NewAuth(ctx context.Context, client *ethclient.Client, key *ecdsa.PrivateKey) (*bind.TransactOpts, error) {
+	chainID, err := client.ChainID(ctx)
+	if err != nil {
+		return nil, err
+	}
+	return bind.NewKeyedTransactorWithChainID(key, chainID)
 }
