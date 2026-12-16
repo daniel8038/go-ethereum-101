@@ -35,7 +35,7 @@ go run ./lessons/01_client
 | `16_contract_write`    | 合约写入                               | `go run ./lessons/16_contract_write`                 |
 | `17_contract_bytecode` | 读合约 bytecode                        | `go run ./lessons/17_contract_bytecode`              |
 | `18_erc20_read`        | ERC20 只读                             | `go run ./lessons/18_erc20_read`                     |
-| `19_event_subscribe`   | 实时订阅事件Flap新memecoin创建事件监听 | `go run ./lessons/19_event_subscribe/01_bound_watch` |
+| `19_event_subscribe`   | 实时订阅事件（Flap）                   | `go run ./lessons/19_event_subscribe/01_bound_watch` |
 | `20_event_read`        | 历史事件查询 FilterLogs                | `go run ./lessons/20_event_read/01_bound_filter`     |
 | `21_signature`         | 消息签名与恢复                         | `go run ./lessons/21_signature`                      |
 | `22_simulated_client`  | eth_call 模拟交易预检（Pancake swap）  | `go run ./lessons/22_simulated_client`               |
