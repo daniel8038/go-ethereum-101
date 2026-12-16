@@ -38,3 +38,11 @@ func NewAuth(ctx context.Context, client *ethclient.Client, key *ecdsa.PrivateKe
 	}
 	return bind.NewKeyedTransactorWithChainID(key, chainID)
 }
+
+func NewWssClient() *ethclient.Client {
+	client, err := Dial("wss://bsc-rpc.publicnode.com")
+	if err != nil {
+		panic(err)
+	}
+	return client
+}

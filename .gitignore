@@ -3,3 +3,6 @@
 *.key
 bin/
 dist/
+
+contracts/simple_erc20/out/
+contracts/simple_erc20/cache/

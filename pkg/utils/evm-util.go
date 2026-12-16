@@ -1,7 +1,9 @@
 package utils
 
 import (
+	"crypto/ecdsa"
 	"encoding/hex"
+	"errors"
 	"math/big"
 	"reflect"
 	"regexp"
@@ -9,6 +11,7 @@ import (
 
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/common/hexutil"
+	"github.com/ethereum/go-ethereum/crypto"
 	"github.com/shopspring/decimal"
 	"golang.org/x/crypto/sha3"
 )
@@ -125,4 +128,17 @@ func SigRSV(isig interface{}) ([32]byte, [32]byte, uint8) {
 	V := uint8(vI + 27)
 
 	return R, S, V
+}
+
+func PrivateKetToEcdsa(pry string) (*ecdsa.PrivateKey, *ecdsa.PublicKey, error) {
+	privateKey, err := crypto.HexToECDSA(pry)
+	if err != nil {
+		return nil, nil, err
+	}
+	publicKey := privateKey.Public()
+	publicKeyECDSA, ok := publicKey.(*ecdsa.PublicKey)
+	if !ok {
+		return nil, nil, errors.New("public key is not a valid ECDSA public key")
+	}
+	return privateKey, publicKeyECDSA, nil
 }
